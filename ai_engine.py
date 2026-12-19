@@ -1,14 +1,18 @@
+
 import os
 import json
-import streamlit as st
 import time
+import streamlit as st
 
 from dotenv import load_dotenv
 from google import genai
 
+# Load API key from local .env file
 load_dotenv()
+
 API_KEY = os.getenv("GEMINI_API_KEY")
 
+# Load API key from Streamlit Cloud Secrets
 try:
     API_KEY = st.secrets.get("GEMINI_API_KEY", API_KEY)
 except Exception:
@@ -64,23 +68,23 @@ Return ONLY valid JSON in this format:
 """
 
     try:
-
+        # Retry if Gemini temporarily returns a 503 error
         for attempt in range(4):
-    try:
-        response = client.models.generate_content(
-            model="gemini-3.8-flash",
-            contents=prompt,
-            config={
-                "response_mime_type": "application/json"
-            }
-        )
-        break
+            try:
+                response = client.models.generate_content(
+                    model="gemini-3.8-flash",
+                    contents=prompt,
+                    config={
+                        "response_mime_type": "application/json"
+                    }
+                )
+                break
 
-    except Exception as e:
-        if "503" in str(e) and attempt < 3:
-            time.sleep(2 ** (attempt + 1))
-        else:
-            raise
+            except Exception as e:
+                if "503" in str(e) and attempt < 3:
+                    time.sleep(2 ** (attempt + 1))
+                else:
+                    raise
 
         result = json.loads(response.text)
 
