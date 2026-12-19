@@ -69,3 +69,20 @@ HireMind AI provides indicative, job-related candidate assessments. AI-generated
 
 ## Developed For
 AI Agent Development & Enhancement Hackathon
+
+## Application Screenshots
+
+### 1. HireMind AI Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### 2. Resume Screening Results
+![Resume Screening](screenshots/screening-results.png)
+
+### 3. Candidate Analysis
+![Candidate Analysis](screenshots/candidate-analysis.png)
+
+### 4. AI Job Posting Generator
+![Job Posting](screenshots/job-posting.png)
+
+### 5. Recommended Job Platforms
+![Recommended Platforms](screenshots/recommended-platforms.png)
