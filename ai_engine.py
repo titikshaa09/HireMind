@@ -1,6 +1,7 @@
 import os
 import json
 import streamlit as st
+import time
 
 from dotenv import load_dotenv
 from google import genai
@@ -64,13 +65,22 @@ Return ONLY valid JSON in this format:
 
     try:
 
+        for attempt in range(4):
+    try:
         response = client.models.generate_content(
-          model="gemini-3.8-flash",
+            model="gemini-3.8-flash",
             contents=prompt,
             config={
                 "response_mime_type": "application/json"
             }
         )
+        break
+
+    except Exception as e:
+        if "503" in str(e) and attempt < 3:
+            time.sleep(2 ** (attempt + 1))
+        else:
+            raise
 
         result = json.loads(response.text)
 
